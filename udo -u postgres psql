@@ -1,0 +1,10 @@
+[0;1;32m●[0m postgresql.service - PostgreSQL RDBMS
+     Loaded: loaded (/lib/systemd/system/postgresql.service; enabled; vendor preset: enabled)
+     Active: [0;1;32mactive (exited)[0m since Mon 2026-02-02 12:34:46 IST; 15s ago
+   Main PID: 8833 (code=exited, status=0/SUCCESS)
+      Tasks: 0 (limit: 9265)
+     Memory: 0B
+     CGroup: /system.slice/postgresql.service
+
+Feb 02 12:34:46 rails systemd[1]: Starting PostgreSQL RDBMS...
+Feb 02 12:34:46 rails systemd[1]: Finished PostgreSQL RDBMS.
