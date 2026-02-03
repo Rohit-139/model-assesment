@@ -1,8 +1,8 @@
 class Order < ApplicationRecord
   belongs_to :user
   has_many :order_items, dependent: :destroy
-  has_and_belongs_to_many :addresses
   belongs_to :address
+  has_one :delievr
 
   after_update :process_order
 

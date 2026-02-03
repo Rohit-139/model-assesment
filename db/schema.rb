@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_02_02_130118) do
+ActiveRecord::Schema[8.1].define(version: 2026_02_03_065941) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -45,6 +45,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_02_130118) do
     t.datetime "created_at", null: false
     t.string "name"
     t.datetime "updated_at", null: false
+  end
+
+  create_table "delievrs", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.bigint "order_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["order_id"], name: "index_delievrs_on_order_id"
+  end
+
+  create_table "delievry_partners", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.bigint "order_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["order_id"], name: "index_delievry_partners_on_order_id"
   end
 
   create_table "order_items", force: :cascade do |t|
@@ -118,6 +132,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_02_02_130118) do
   add_foreign_key "cart_items", "carts"
   add_foreign_key "cart_items", "products"
   add_foreign_key "carts", "users"
+  add_foreign_key "delievrs", "orders"
+  add_foreign_key "delievry_partners", "orders"
   add_foreign_key "order_items", "orders"
   add_foreign_key "order_items", "products"
   add_foreign_key "orders", "addresses"
